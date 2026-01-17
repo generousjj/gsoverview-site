@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gradescope Assignments Overview - Chrome Extension</title>
+  <meta name="description"
+    content="See all your Gradescope assignments across courses in one dashboard panel, sorted by due date and status.">
+  <meta name="keywords" content="gradescope, assignments, chrome extension, student productivity, due dates">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Gradescope Assignments Overview">
+  <meta property="og:description" content="See all your Gradescope assignments across courses in one dashboard panel.">
+  <meta property="og:type" content="website">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="icon.png">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+  <!-- Hero Section -->
+  <header class="hero">
+    <div class="container">
+      <div class="hero-content">
+        <div class="logo">
+          <img src="icon.png" alt="Extension Icon" class="logo-icon">
+          <span class="logo-text">Gradescope Assignments Overview</span>
+        </div>
+        <h1>Never Miss Another Assignment</h1>
+        <p class="tagline">See all your Gradescope assignments across every course in one beautiful dashboard panel.</p>
+        <a href="https://chrome.google.com/webstore/detail/fkncpjhnhijmcahofbhjjfimfmlagfgn" class="cta-button">
+          <svg class="chrome-icon" viewBox="0 0 24 24" width="20" height="20">
+            <circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2" />
+            <circle cx="12" cy="12" r="4" fill="currentColor" />
+          </svg>
+          Add to Chrome — Free
+        </a>
+        <p class="cta-subtext">Works on gradescope.com • No account needed</p>
+      </div>
+    </div>
+  </header>
+
+  <!-- Demo Section -->
+  <section class="demo-section">
+    <div class="container">
+      <h2>Your Assignments, At a Glance</h2>
+      <div class="demo-wrapper">
+        <div class="demo-panel">
+          <!-- Mock Assignment Overview Panel -->
+          <div class="mock-header">
+            <span class="mock-chevron">▼</span>
+            <span class="mock-title">Assignment Overview</span>
+            <div class="mock-actions">
+              <button class="mock-btn">Terms</button>
+              <button class="mock-btn mock-btn-primary">Refresh</button>
+            </div>
+          </div>
+
+          <div class="mock-controls">
+            <label class="mock-checkbox"><input type="checkbox"> Show submitted</label>
+            <label class="mock-checkbox"><input type="checkbox" checked> Show no-due-date</label>
+            <label class="mock-checkbox"><input type="checkbox"> Prefer late due</label>
+            <select class="mock-select">
+              <option>Sort: Due soon</option>
+            </select>
+            <input type="text" class="mock-search" placeholder="Search...">
+          </div>
+
+          <div class="mock-summary">
+            <span>Unsubmitted: <b>4</b></span>
+            <span>Submitted: <b>12</b></span>
+            <span>Due &lt;24h: <b class="urgent">1</b></span>
+            <span>Due &lt;7d: <b>3</b></span>
+            <span>Past due: <b>0</b></span>
+          </div>
+
+          <div class="mock-list">
+            <div class="mock-item urgent-bg">
+              <div class="mock-item-main">
+                <a class="mock-item-title">Problem Set 5</a>
+                <div class="mock-item-meta">
+                  <span class="mock-course">PHYSICS-43</span>
+                  <span class="mock-dot">•</span>
+                  <span class="mock-due urgent">Today, 11:59 PM (in 3h)</span>
+                </div>
+              </div>
+              <div class="mock-item-right">
+                <span class="mock-badge unsubmitted">Unsubmitted</span>
+                <a class="mock-submit">Submit→</a>
+              </div>
+            </div>
+
+            <div class="mock-item warning-bg">
+              <div class="mock-item-main">
+                <a class="mock-item-title">Homework 3: Fluid Dynamics</a>
+                <div class="mock-item-meta">
+                  <span class="mock-course">ME-102</span>
+                  <span class="mock-dot">•</span>
+                  <span class="mock-due warning">Tomorrow, 1:30 PM (in 1d)</span>
+                </div>
+              </div>
+              <div class="mock-item-right">
+                <span class="mock-badge unsubmitted">Unsubmitted</span>
+                <a class="mock-submit">Submit→</a>
+              </div>
+            </div>
+
+            <div class="mock-item">
+              <div class="mock-item-main">
+                <a class="mock-item-title">Lab Report 2</a>
+                <div class="mock-item-meta">
+                  <span class="mock-course">CHEM-31A</span>
+                  <span class="mock-dot">•</span>
+                  <span class="mock-due">Jan 25, 5:00 PM (in 5d)</span>
+                </div>
+              </div>
+              <div class="mock-item-right">
+                <span class="mock-badge unsubmitted">Unsubmitted</span>
+                <a class="mock-submit">Submit→</a>
+              </div>
+            </div>
+
+            <div class="mock-item">
+              <div class="mock-item-main">
+                <a class="mock-item-title">Project Milestone 1</a>
+                <div class="mock-item-meta">
+                  <span class="mock-course">CS-106B</span>
+                  <span class="mock-dot">•</span>
+                  <span class="mock-due">Jan 28, 11:59 PM (in 8d)</span>
+                </div>
+              </div>
+              <div class="mock-item-right">
+                <span class="mock-badge unsubmitted">Unsubmitted</span>
+                <a class="mock-submit">Submit→</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="mock-footer">
+            Data refreshes automatically every 5 minutes • Click Refresh for latest
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="features-section">
+    <div class="container">
+      <h2>Features</h2>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">📋</div>
+          <h3>All Courses, One View</h3>
+          <p>Aggregates assignments from every course into a single prioritized list.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">⏰</div>
+          <h3>Smart Sorting</h3>
+          <p>Unsubmitted assignments first, sorted by due date. Never miss a deadline.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🔔</div>
+          <h3>Due Date Warnings</h3>
+          <p>Visual highlights for assignments due within 24 hours or 7 days.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🎓</div>
+          <h3>Filter by Term</h3>
+          <p>Focus on the current quarter. Hide old semesters with one click.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🔍</div>
+          <h3>Quick Search</h3>
+          <p>Find any assignment instantly by name or course code.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🔒</div>
+          <h3>Privacy First</h3>
+          <p>All data stays in your browser. No external servers, no tracking.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="cta-section">
+    <div class="container">
+      <h2>Ready to stay on top of your assignments?</h2>
+      <a href="https://chrome.google.com/webstore/detail/fkncpjhnhijmcahofbhjjfimfmlagfgn" class="cta-button">
+        Add to Chrome — Free
+      </a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-brand">
+          <img src="icon.png" alt="Icon" class="footer-icon">
+          <span>Gradescope Assignments Overview</span>
+        </div>
+        <div class="footer-links">
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="https://judestjohn.com">Contact</a>
+        </div>
+      </div>
+      <p class="footer-disclaimer">
+        This extension is not affiliated with or endorsed by Gradescope or Turnitin.
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    // Demo interactivity
+    const demoPanel = document.querySelector('.demo-panel');
+    const showSubmittedCheckbox = demoPanel.querySelector('.mock-checkbox:nth-child(1) input');
+    const searchInput = demoPanel.querySelector('.mock-search');
+    const chevron = demoPanel.querySelector('.mock-chevron');
+    const mockList = demoPanel.querySelector('.mock-list');
+    const mockControls = demoPanel.querySelector('.mock-controls');
+    const mockSummary = demoPanel.querySelector('.mock-summary');
+    const mockFooter = demoPanel.querySelector('.mock-footer');
+    const termsBtn = demoPanel.querySelector('.mock-btn:nth-child(1)');
+    const refreshBtn = demoPanel.querySelector('.mock-btn-primary');
+    const sortSelect = demoPanel.querySelector('.mock-select');
+
+    // Sample submitted items to show/hide
+    const submittedItems = [
+      { title: 'Homework 2: Sketching', course: 'ME-102', due: 'Jan 15 (3d ago)', status: 'submitted' },
+      { title: 'Quiz 1', course: 'PHYSICS-43', due: 'Jan 10 (8d ago)', status: 'submitted' }
+    ];
+
+    // Toggle collapse
+    chevron.style.cursor = 'pointer';
+    chevron.addEventListener('click', () => {
+      const isCollapsed = mockList.style.display === 'none';
+      mockList.style.display = isCollapsed ? 'block' : 'none';
+      mockControls.style.display = isCollapsed ? 'flex' : 'none';
+      mockSummary.style.display = isCollapsed ? 'flex' : 'none';
+      mockFooter.style.display = isCollapsed ? 'block' : 'none';
+      chevron.textContent = isCollapsed ? '▼' : '▶';
+    });
+
+    // Show submitted toggle
+    showSubmittedCheckbox.addEventListener('change', (e) => {
+      const submittedContainer = document.getElementById('submitted-items');
+      if (e.target.checked) {
+        if (!submittedContainer) {
+          const html = submittedItems.map(item => `
+            <div class="mock-item">
+              <div class="mock-item-main">
+                <a class="mock-item-title">${item.title}</a>
+                <div class="mock-item-meta">
+                  <span class="mock-course">${item.course}</span>
+                  <span class="mock-dot">•</span>
+                  <span class="mock-due">${item.due}</span>
+                </div>
+              </div>
+              <div class="mock-item-right">
+                <span class="mock-badge" style="background:#e6f4ea;color:#1e7e34;">Submitted</span>
+              </div>
+            </div>
+          `).join('');
+          mockList.insertAdjacentHTML('beforeend', `<div id="submitted-items">${html}</div>`);
+        }
+      } else {
+        document.getElementById('submitted-items')?.remove();
+      }
+    });
+
+    // Search filter
+    searchInput.addEventListener('input', (e) => {
+      const query = e.target.value.toLowerCase();
+      const items = mockList.querySelectorAll('.mock-item');
+      items.forEach(item => {
+        const text = item.textContent.toLowerCase();
+        item.style.display = text.includes(query) ? 'flex' : 'none';
+      });
+    });
+
+    // Terms button - show dropdown
+    let termsOpen = false;
+    termsBtn.addEventListener('click', () => {
+      let dropdown = document.getElementById('terms-dropdown');
+      if (dropdown) {
+        dropdown.remove();
+        termsOpen = false;
+        return;
+      }
+      termsOpen = true;
+      const dropdownHTML = `
+        <div id="terms-dropdown" style="position:absolute;top:100%;left:0;background:#f5f8fa;border:1px solid #e0e0e0;border-radius:4px;padding:10px 16px;z-index:10;margin-top:4px;box-shadow:0 4px 12px rgba(0,0,0,0.1);">
+          <div style="font-size:13px;font-weight:500;margin-bottom:8px;">Show assignments from:</div>
+          <label style="display:flex;align-items:center;gap:6px;font-size:13px;cursor:pointer;margin-bottom:4px;">
+            <input type="checkbox" checked style="accent-color:#1CA0FF;"> Winter 2026
+          </label>
+          <label style="display:flex;align-items:center;gap:6px;font-size:13px;cursor:pointer;">
+            <input type="checkbox" checked style="accent-color:#1CA0FF;"> Fall 2025
+          </label>
+        </div>
+      `;
+      termsBtn.style.position = 'relative';
+      termsBtn.insertAdjacentHTML('afterend', dropdownHTML);
+    });
+
+    // Close terms dropdown when clicking outside
+    document.addEventListener('click', (e) => {
+      if (termsOpen && !e.target.closest('.mock-actions')) {
+        document.getElementById('terms-dropdown')?.remove();
+        termsOpen = false;
+      }
+    });
+
+    // Refresh button - animation
+    refreshBtn.addEventListener('click', () => {
+      refreshBtn.textContent = '⟳ Loading...';
+      refreshBtn.disabled = true;
+      setTimeout(() => {
+        refreshBtn.textContent = 'Refresh';
+        refreshBtn.disabled = false;
+      }, 800);
+    });
+
+    // Sort dropdown - add options and handler
+    sortSelect.innerHTML = `
+      <option value="due">Sort: Due soon</option>
+      <option value="course">Sort: Course</option>
+      <option value="az">Sort: A-Z</option>
+    `;
+
+    // Store original order
+    const originalOrder = Array.from(mockList.querySelectorAll('.mock-item'));
+
+    sortSelect.addEventListener('change', () => {
+      const items = Array.from(mockList.querySelectorAll('.mock-item:not(#submitted-items .mock-item)'));
+
+      if (sortSelect.value === 'due') {
+        // Restore original order
+        originalOrder.forEach(item => {
+          if (mockList.contains(item)) mockList.appendChild(item);
+        });
+      } else {
+        items.sort((a, b) => {
+          const aTitle = a.querySelector('.mock-item-title').textContent;
+          const bTitle = b.querySelector('.mock-item-title').textContent;
+          if (sortSelect.value === 'az') return aTitle.localeCompare(bTitle);
+          if (sortSelect.value === 'course') {
+            const aCourse = a.querySelector('.mock-course').textContent;
+            const bCourse = b.querySelector('.mock-course').textContent;
+            return aCourse.localeCompare(bCourse);
+          }
+          return 0;
+        });
+        items.forEach(item => mockList.appendChild(item));
+      }
+    });
+  </script>
+</body>
+
+</html>
